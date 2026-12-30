@@ -1,0 +1,5 @@
+{
+  "name": "pair",
+  "version": "0.1.0",
+  "description": "A pair programmer that watches you write Rust. You drive, it follows your thinking and speaks when it matters."
+}

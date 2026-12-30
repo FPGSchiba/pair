@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Runs the pair command, building it the first time.
+version=0.1.0
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+home="${PAIR_HOME:-$HOME/.claude/pair}"
+exe="$home/bin/pair-$version"
+case "${OSTYPE:-}" in msys*|cygwin*|win32*) exe="$exe.exe"; ext=.exe ;; *) ext= ;; esac
+
+if [ ! -x "$exe" ]; then
+  [ "${1:-}" = hook ] && exit 0   # never slow down or break a session that isn't pairing
+  command -v cargo >/dev/null || { echo "PROBLEM: cargo was not found on the PATH"; exit 1; }
+  echo "Building the pair command once, this takes up to a minute..." >&2
+  mkdir -p "$home/bin" &&
+  env -u CARGO_TARGET_DIR cargo build -q --release --locked --manifest-path "$here/cli/Cargo.toml" --target-dir "$home/build" >&2 &&
+  cp "$home/build/release/pair$ext" "$exe.$$" && mv -f "$exe.$$" "$exe" && rm -rf "$home/build" ||
+  { echo "PROBLEM: the pair command could not be built"; exit 1; }
+fi
+exec "$exe" "$@"

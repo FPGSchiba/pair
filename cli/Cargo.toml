@@ -1,0 +1,15 @@
+[package]
+name = "pair"
+version = "0.1.0"
+edition = "2021"
+description = "Watcher and helper command for the pair programming plugin"
+
+[dependencies]
+prettyplease = "0.2"
+serde_json = "1"
+syn = { version = "2", features = ["full"] }
+
+[profile.release]
+debug = false
+
+[workspace]
