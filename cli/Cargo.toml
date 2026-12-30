@@ -2,6 +2,7 @@
 name = "pair"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
 description = "Watcher and helper command for the pair programming plugin"
 
 [dependencies]

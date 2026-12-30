@@ -93,3 +93,7 @@ cd cli && cargo test
 ```
 
 To remove everything: delete the clone, `~/.claude/pair/` and `.pair/` in your projects. The snapshots go with `git for-each-ref --format='delete %(refname)' refs/pair | git update-ref --stdin`.
+
+## License
+
+[MIT](LICENSE)
